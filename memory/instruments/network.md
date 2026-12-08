@@ -19,7 +19,7 @@ bench computer (Ethernet 2) ── Netgear switch ─┬── PowerSwitch
 | Bench computer, adapter `Ethernet 2` | `192.168.0.50/24` and `10.1.2.50/24` | | `B0-41-6F-15-8C-F3` |
 | PowerSwitch | `192.168.0.100` | web control, HTTP port 80 | `7C-E1-FF-04-8E-54` |
 | HVC-3500 CPU | `10.1.2.121` | ASCII commands, TCP port 1 | `00-0D-22-82-08-9C` |
-| HVC-3500 Panel | `10.1.2.120` | VNC 5900, FTP 21 | not recorded |
+| HVC-3500 Panel | `10.1.2.120` | VNC 5900, FTP 21 | `00-0D-22-82-08-98` |
 
 Two subnets share the switch, so the computer holds an address on each. The
 adapter has no gateway: nothing on it routes anywhere else, and it cannot take
@@ -91,3 +91,8 @@ before `snapshot` ([hvc](../rules/hvc.md)).
   later with nothing changed on the computer. Afterwards: PowerSwitch status
   HTTP 200; controller `snapshot` 38 of 38 reads, about 100 ms each; the Panel
   accepts connections on 5900 and 21.
+- **2026-12-08:** `10.1.2.50` was gone from `Ethernet 2` (only `192.168.0.50`
+  left), though both had been added as persistent; the cause is not known.
+  Added again with the command above; the CPU (port 1) and the Panel (5900) then
+  answered at the hardware addresses in the table. The Panel's is
+  `00-0D-22-82-08-98`.
